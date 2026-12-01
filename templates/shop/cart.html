@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-block container">
+    <h1>🛍️ {% if is_rtl %}سلة المشتريات وإتمام الطلب{% else %}Votre Panier & Commande{% endif %}</h1>
+
+    {% if cart_items %}
+    <div class="cart-layout">
+        <!-- Cart Items Table -->
+        <div class="cart-items-box">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>{% if is_rtl %}المنتج{% else %}Article{% endif %}</th>
+                        <th>{% if is_rtl %}السعر{% else %}Prix{% endif %}</th>
+                        <th>{% if is_rtl %}الكمية{% else %}Quantité{% endif %}</th>
+                        <th>{% if is_rtl %}المجموع{% else %}Sous-total{% endif %}</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>
+                            <strong>{% if is_rtl %}{{ item.product.name_ar }}{% else %}{{ item.product.name_fr }}{% endif %}</strong>
+                        </td>
+                        <td>{{ item.product.current_price }} DT</td>
+                        <td>
+                            <div class="qty-controls">
+                                <button onclick="updateCart({{ item.product.id }}, 'dec')">-</button>
+                                <span>{{ item.qty }}</span>
+                                <button onclick="updateCart({{ item.product.id }}, 'inc')">+</button>
+                            </div>
+                        </td>
+                        <td><strong>{{ item.subtotal }} DT</strong></td>
+                        <td>
+                            <button class="remove-btn" onclick="updateCart({{ item.product.id }}, 'remove')">🗑️</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="cart-total-bar">
+                <span>{% if is_rtl %}المجموع الكلي:{% else %}Total à payer :{% endif %}</span>
+                <strong>{{ total }} DT</strong>
+            </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <div class="checkout-box">
+            <h3>{% if is_rtl %}معلومات التوصيل{% else %}Informations de Livraison{% endif %}</h3>
+            <form method="post" class="checkout-form">
+                {% csrf_token %}
+                <label>{% if is_rtl %}الاسم الكامل{% else %}Nom et Prénom{% endif %}</label>
+                {{ form.customer_name }}
+
+                <label>{% if is_rtl %}رقم الهاتف{% else %}Numéro de Téléphone{% endif %}</label>
+                {{ form.phone }}
+
+                <label>{% if is_rtl %}عنوان التوصيل{% else %}Adresse Complète{% endif %}</label>
+                {{ form.address }}
+
+                <label>{% if is_rtl %}ملاحظات إضافية{% else %}Notes (optionnel){% endif %}</label>
+                {{ form.notes }}
+
+                <button type="submit" class="confirm-order-btn">
+                    ✅ {% if is_rtl %}تأكيد الطلب (الدفع عند الاستلام){% else %}Confirmer la commande (Paiement à la livraison){% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>{% if is_rtl %}سلة المشتريات فارغة حالياً.{% else %}Votre panier est actuellement vide.{% endif %}</p>
+        <a href="{% url 'catalog' %}" class="banner-cta">{% if is_rtl %}تصفح السلع{% else %}Voir nos articles{% endif %}</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

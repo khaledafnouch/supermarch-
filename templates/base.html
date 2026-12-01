@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% if is_rtl %}سوبر ماركت الفرسان{% else %}SuperMarket Fresh{% endif %}{% endblock %}</title>
+    <!-- Modular CSS Files -->
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/products.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    {% include 'partials/header.html' %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'partials/footer.html' %}
+
+    <!-- Toast Notification -->
+    <div id="toast-msg" class="toast-msg"></div>
+
+    <!-- Modular JS Files -->
+    <script>
+        const CSRF_TOKEN = "{{ csrf_token }}";
+        const LANG = "{{ lang }}";
+    </script>
+    <script src="{% static 'js/header.js' %}"></script>
+    <script src="{% static 'js/cart.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

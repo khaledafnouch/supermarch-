@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-block container">
+    <div class="catalog-header">
+        <h1>
+            {% if active_category %}
+                {{ active_category.icon }} {% if is_rtl %}{{ active_category.name_ar }}{% else %}{{ active_category.name_fr }}{% endif %}
+            {% elif filter_type == 'promo' %}
+                🔥 {% if is_rtl %}العروض المتوفرة{% else %}Offres & Promotions{% endif %}
+            {% elif filter_type == 'new' %}
+                ✨ {% if is_rtl %}السلع الجديدة{% else %}Nouveaux Arrivages{% endif %}
+            {% elif query %}
+                🔍 {% if is_rtl %}نتائج البحث عن: "{{ query }}"{% else %}Résultats pour : "{{ query }}"{% endif %}
+            {% else %}
+                🛒 {% if is_rtl %}جميع السلع{% else %}Tous nos Articles{% endif %}
+            {% endif %}
+        </h1>
+        <p>{{ products|length }} {% if is_rtl %}منتج متوفر{% else %}articles disponibles{% endif %}</p>
+    </div>
+
+    <div class="products-grid">
+        {% for product in products %}
+            {% include 'partials/product_card.html' %}
+        {% empty %}
+            <div class="empty-state">
+                <p>{% if is_rtl %}لم يتم العثور على أي منتج مطابق.{% else %}Aucun article trouvé dans cette sélection.{% endif %}</p>
+                <a href="{% url 'home' %}" class="banner-cta">{% if is_rtl %}العودة للرئيسية{% else %}Retour à l'accueil{% endif %}</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

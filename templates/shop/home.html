@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- 1. Hero Slider / Publicités des nouveaux articles et offres -->
+<section class="hero-section container">
+    <div class="banner-slider" id="banner-slider">
+        {% for banner in banners %}
+        <div class="banner-slide {% if forloop.first %}active{% endif %}" style="background-color: {{ banner.bg_color }};">
+            <div class="banner-content">
+                <span class="banner-tag">
+                    {% if banner.badge_type == 'promo' %}
+                        🔥 {% if is_rtl %}عرض خاص{% else %}OFFRE SPÉCIALE{% endif %}
+                    {% elif banner.badge_type == 'new' %}
+                        ✨ {% if is_rtl %}سلعة جديدة{% else %}NOUVEL ARRIVAGE{% endif %}
+                    {% else %}
+                        📢 {% if is_rtl %}إشهار{% else %}PUBLICITÉ{% endif %}
+                    {% endif %}
+                </span>
+                <h1>{% if is_rtl %}{{ banner.title_ar }}{% else %}{{ banner.title_fr }}{% endif %}</h1>
+                <p>{% if is_rtl %}{{ banner.subtitle_ar }}{% else %}{{ banner.subtitle_fr }}{% endif %}</p>
+                <a href="{% if banner.link_category %}{% url 'catalog' %}?category={{ banner.link_category.slug }}{% else %}{% url 'catalog' %}{% endif %}" class="banner-cta">
+                    {% if is_rtl %}اكتشف العرض الآن ←{% else %}Découvrir maintenant →{% endif %}
+                </a>
+            </div>
+            {% if banner.image %}
+            <div class="banner-image">
+                <img src="{{ banner.image.url }}" alt="{{ banner.title_fr }}">
+            </div>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="banner-slide active" style="background-color: #15803d;">
+            <div class="banner-content">
+                <h1>{% if is_rtl %}مرحباً بكم في متجر السوبر ماركت{% else %}Bienvenue dans votre SuperMarché{% endif %}</h1>
+                <p>{% if is_rtl %}أفضل العروض والمنتجات الطازجة يومياً{% else %}Les meilleures offres et produits frais chaque jour{% endif %}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% if banners|length > 1 %}
+    <div class="slider-controls">
+        <button onclick="prevSlide()">❮</button>
+        <button onclick="nextSlide()">❯</button>
+    </div>
+    {% endif %}
+</section>
+
+<!-- 2. Catégories Grid -->
+<section class="section-block container">
+    <div class="section-header">
+        <h2>{% if is_rtl %}تسوق حسب الأقسام{% else %}Nos Rayons & Catégories{% endif %}</h2>
+        <a href="{% url 'catalog' %}" class="view-all">{% if is_rtl %}عرض الكل{% else %}Tout voir{% endif %}</a>
+    </div>
+    <div class="categories-grid">
+        {% for cat in categories %}
+        <a href="{% url 'catalog' %}?category={{ cat.slug }}" class="category-card">
+            <span class="cat-icon">{{ cat.icon }}</span>
+            <h3>{% if is_rtl %}{{ cat.name_ar }}{% else %}{{ cat.name_fr }}{% endif %}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- 3. Offres et Promotions (العروض المتوفرة) -->
+<section class="section-block container">
+    <div class="section-header">
+        <h2>🔥 {% if is_rtl %}العروض والتخفيضات المتوفرة{% else %}Offres & Promotions Disponibles{% endif %}</h2>
+        <a href="{% url 'catalog' %}?filter=promo" class="view-all">{% if is_rtl %}كل العروض{% else %}Toutes les promos{% endif %}</a>
+    </div>
+    <div class="products-grid">
+        {% for product in promo_products %}
+            {% include 'partials/product_card.html' %}
+        {% empty %}
+            <p>{% if is_rtl %}لا توجد عروض حالياً{% else %}Aucune promotion pour le moment.{% endif %}</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- 4. Nouveaux Arrivages (السلع الجديدة) -->
+<section class="section-block container">
+    <div class="section-header">
+        <h2>✨ {% if is_rtl %}إشهارات السلع الجديدة{% else %}Nouveaux Arrivages{% endif %}</h2>
+        <a href="{% url 'catalog' %}?filter=new" class="view-all">{% if is_rtl %}كل الجديد{% else %}Toutes les nouveautés{% endif %}</a>
+    </div>
+    <div class="products-grid">
+        {% for product in new_products %}
+            {% include 'partials/product_card.html' %}
+        {% empty %}
+            <p>{% if is_rtl %}لا توجد سلع جديدة حالياً{% else %}Aucune nouveauté pour le moment.{% endif %}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home_slider.js' %}"></script>
+{% endblock %}

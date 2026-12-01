@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-block container">
+    <div class="success-card">
+        <div class="success-icon">🎉</div>
+        <h1>{% if is_rtl %}تم تسجيل طلبك بنجاح!{% else %}Votre commande a été enregistrée !{% endif %}</h1>
+        <p>
+            {% if is_rtl %}
+            رقم الطلب: <strong>#{{ order.id }}</strong> | المبلغ الجملي: <strong>{{ order.total_amount }} DT</strong>
+            {% else %}
+            Commande N° <strong>#{{ order.id }}</strong> | Montant total : <strong>{{ order.total_amount }} DT</strong>
+            {% endif %}
+        </p>
+        <p>{% if is_rtl %}سنتصل بك قريباً لتأكيد التوصيل.{% else %}Notre équipe vous contactera très rapidement pour la livraison.{% endif %}</p>
+        <a href="{% url 'home' %}" class="banner-cta">{% if is_rtl %}العودة إلى الصفحة الرئيسية{% else %}Retour à l'accueil{% endif %}</a>
+    </div>
+</section>
+{% endblock %}

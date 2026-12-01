@@ -1,0 +1,83 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dash_content %}
+<h1>🛒 {% if is_rtl %}إدارة السلع (Articles){% else %}Gestion des Articles{% endif %}</h1>
+
+<div class="dash-panel">
+    <h3>➕ {% if is_rtl %}إضافة سلعة جديدة{% else %}Ajouter un nouvel article{% endif %}</h3>
+    <form method="post" enctype="multipart/form-data" class="dash-form-grid">
+        {% csrf_token %}
+        <div><label>Catégorie / الصنف</label>{{ form.category }}</div>
+        <div><label>Nom (FR)</label>{{ form.name_fr }}</div>
+        <div><label>الاسم (AR)</label>{{ form.name_ar }}</div>
+        <div><label>Prix / السعر (DT)</label>{{ form.price }}</div>
+        <div><label>Prix Promo / سعر التخفيض</label>{{ form.promo_price }}</div>
+        <div><label>Unité / الوحدة</label>{{ form.unit }}</div>
+        <div><label>Stock / المخزون</label>{{ form.stock }}</div>
+        <div><label>Image / الصورة</label>{{ form.image }}</div>
+        <div><label>Description (FR)</label>{{ form.description_fr }}</div>
+        <div><label>الوصف (AR)</label>{{ form.description_ar }}</div>
+        <div class="checkbox-row">
+            <label>{{ form.is_promo }} 🔥 En Promo (عرض)</label>
+            <label>{{ form.is_new }} ✨ Nouveau (جديد)</label>
+            <label>{{ form.is_active }} ✅ Actif (مفعل)</label>
+        </div>
+        <div class="full-span">
+            <button type="submit" class="btn-primary">💾 {% if is_rtl %}حفظ السلعة{% else %}Enregistrer l'article{% endif %}</button>
+        </div>
+    </form>
+</div>
+
+<div class="dash-panel">
+    <h3>📋 {% if is_rtl %}قائمة السلع المتوفرة{% else %}Liste des Articles{% endif %}</h3>
+    <div class="table-responsive">
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Article (FR / AR)</th>
+                    <th>Catégorie</th>
+                    <th>Prix</th>
+                    <th>Tags</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    <td>
+                        {% if p.image %}
+                            <img src="{{ p.image.url }}" class="thumb-img">
+                        {% else %}
+                            {{ p.category.icon }}
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ p.name_fr }}</strong><br><small>{{ p.name_ar }}</small></td>
+                    <td>{{ p.category.name_fr }}</td>
+                    <td>
+                        {% if p.is_promo and p.promo_price %}
+                            <span class="text-green">{{ p.promo_price }} DT</span> <del>{{ p.price }}</del>
+                        {% else %}
+                            {{ p.price }} DT
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.is_promo %}<span class="tag-promo">Promo</span>{% endif %}
+                        {% if p.is_new %}<span class="tag-new">New</span>{% endif %}
+                    </td>
+                    <td>{{ p.stock }}</td>
+                    <td class="actions-cell">
+                        <a href="{% url 'dashboard_product_edit' p.id %}" class="btn-edit">✏️</a>
+                        <form method="post" action="{% url 'dashboard_product_delete' p.id %}" onsubmit="return confirm('Supprimer cet article / حذف هذا المنتج؟');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-delete">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

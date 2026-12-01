@@ -1,0 +1,53 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dash_content %}
+<h1>👥 {% if is_rtl %}إحصائيات وسجل الزوار{% else %}Statistiques & Suivi des Visiteurs{% endif %}</h1>
+
+<div class="dash-two-col">
+    <div class="dash-panel">
+        <h3>📅 {% if is_rtl %}الزيارات اليومية (آخر 14 يوم){% else %}Visites par Jour (14 derniers jours){% endif %}</h3>
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Date / التاريخ</th>
+                    <th>Visiteurs Uniques / زوار فريدون</th>
+                    <th>Pages Vues / الصفحات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in daily_stats %}
+                <tr>
+                    <td>{{ d.visit_date }}</td>
+                    <td><strong>{{ d.unique_visitors }}</strong></td>
+                    <td>{{ d.page_views }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">Aucune donnée</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="dash-panel">
+        <h3>🕒 {% if is_rtl %}سجل الزيارات الأخيرة{% else %}Journal des Visites Récentes{% endif %}</h3>
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>IP</th>
+                    <th>Page</th>
+                    <th>Date & Heure</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.ip_address|default:"-" }}</td>
+                    <td>{{ log.path }}</td>
+                    <td>{{ log.created_at|date:"d/m/Y H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

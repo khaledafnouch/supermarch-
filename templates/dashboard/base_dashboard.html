@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SuperMarché</title>
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body class="dash-body">
+
+    <aside class="dash-sidebar" id="dash-sidebar">
+        <div class="dash-brand">
+            <h2>⚙️ {% if is_rtl %}إدارة المتجر{% else %}Admin Panel{% endif %}</h2>
+            <div class="dash-langs">
+                <a href="{% url 'switch_language' 'fr' %}">FR</a> |
+                <a href="{% url 'switch_language' 'ar' %}">AR</a>
+            </div>
+        </div>
+
+        <nav class="dash-nav">
+            <a href="{% url 'dashboard_home' %}" class="{% if request.resolver_match.url_name == 'dashboard_home' %}active{% endif %}">
+                📊 {% if is_rtl %}نظرة عامة{% else %}Tableau de bord{% endif %}
+            </a>
+            <a href="{% url 'dashboard_orders' %}" class="{% if 'orders' in request.path %}active{% endif %}">
+                📦 {% if is_rtl %}الطلبات{% else %}Commandes{% endif %}
+            </a>
+            <a href="{% url 'dashboard_products' %}" class="{% if 'products' in request.path %}active{% endif %}">
+                🛒 {% if is_rtl %}السلع (Articles){% else %}Articles / Produits{% endif %}
+            </a>
+            <a href="{% url 'dashboard_categories' %}" class="{% if 'categories' in request.path %}active{% endif %}">
+                📂 {% if is_rtl %}الأصناف{% else %}Catégories{% endif %}
+            </a>
+            <a href="{% url 'dashboard_banners' %}" class="{% if 'banners' in request.path %}active{% endif %}">
+                📢 {% if is_rtl %}الإشهارات والعروض{% else %}Publicités & Bannières{% endif %}
+            </a>
+            <a href="{% url 'dashboard_visitors' %}" class="{% if 'visitors' in request.path %}active{% endif %}">
+                👥 {% if is_rtl %}تتبع الزوار{% else %}Visiteurs{% endif %}
+            </a>
+            <hr>
+            <a href="{% url 'home' %}" target="_blank">🌐 {% if is_rtl %}معاينة الموقع{% else %}Voir le site{% endif %}</a>
+            <a href="{% url 'admin_logout' %}" class="logout-link">🚪 {% if is_rtl %}خروج{% else %}Déconnexion{% endif %}</a>
+        </nav>
+    </aside>
+
+    <main class="dash-main">
+        <header class="dash-topbar">
+            <button id="dash-toggle" class="dash-toggle">☰</button>
+            <span>{% if is_rtl %}مرحباً، {{ request.user.username }}{% else %}Bienvenue, {{ request.user.username }}{% endif %}</span>
+        </header>
+
+        {% if messages %}
+        <div class="dash-messages">
+            {% for msg in messages %}
+                <div class="alert-success">{{ msg }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="dash-content">
+            {% block dash_content %}{% endblock %}
+        </div>
+    </main>
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>

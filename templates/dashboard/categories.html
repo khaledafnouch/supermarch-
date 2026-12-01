@@ -1,0 +1,51 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dash_content %}
+<h1>📂 {% if is_rtl %}إدارة الأصناف{% else %}Gestion des Catégories{% endif %}</h1>
+
+<div class="dash-panel">
+    <h3>➕ {% if is_rtl %}إضافة صنف جديد{% else %}Ajouter une Catégorie{% endif %}</h3>
+    <form method="post" class="dash-form-grid">
+        {% csrf_token %}
+        <div><label>Nom (FR)</label>{{ form.name_fr }}</div>
+        <div><label>الاسم (AR)</label>{{ form.name_ar }}</div>
+        <div><label>Slug (URL)</label>{{ form.slug }}</div>
+        <div><label>Icône / Emoji</label>{{ form.icon }}</div>
+        <div><label>Ordre / الترتيب</label>{{ form.order }}</div>
+        <div class="full-span">
+            <button type="submit" class="btn-primary">💾 {% if is_rtl %}إضافة{% else %}Ajouter{% endif %}</button>
+        </div>
+    </form>
+</div>
+
+<div class="dash-panel">
+    <table class="dash-table">
+        <thead>
+            <tr>
+                <th>Icône</th>
+                <th>Nom (FR)</th>
+                <th>الاسم (AR)</th>
+                <th>Articles</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in categories %}
+            <tr>
+                <td>{{ c.icon }}</td>
+                <td>{{ c.name_fr }}</td>
+                <td>{{ c.name_ar }}</td>
+                <td>{{ c.product_count }}</td>
+                <td class="actions-cell">
+                    <a href="{% url 'dashboard_category_edit' c.id %}" class="btn-edit">✏️</a>
+                    <form method="post" action="{% url 'dashboard_category_delete' c.id %}" onsubmit="return confirm('Supprimer cette catégorie ?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delete">🗑️</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

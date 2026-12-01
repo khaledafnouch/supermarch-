@@ -1,0 +1,64 @@
+<header class="site-header">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span>
+                {% if is_rtl %}🚚 توصيل سريع إلى المنزل | خدمة حرفاء 7/7{% else %}🚚 Livraison rapide à domicile | Service client 7j/7{% endif %}
+            </span>
+            <div class="top-actions">
+                <a href="{% url 'switch_language' 'fr' %}" class="lang-btn {% if lang == 'fr' %}active{% endif %}">Français</a>
+                <a href="{% url 'switch_language' 'ar' %}" class="lang-btn {% if lang == 'ar' %}active{% endif %}">العربية</a>
+                <a href="{% url 'dashboard_home' %}" class="admin-link">
+                    ⚙️ {% if is_rtl %}لوحة التحكم{% else %}Admin{% endif %}
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="main-nav">
+        <div class="container nav-inner">
+            <a href="{% url 'home' %}" class="brand-logo">
+                <span class="logo-icon">🛒</span>
+                <div class="logo-text">
+                    <strong>{% if is_rtl %}متجر السوبر ماركت{% else %}SuperMarché{% endif %}</strong>
+                    <small>{% if is_rtl %}جودة وأسعار مناسبة{% else %}Frais & Économique{% endif %}</small>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <form action="{% url 'catalog' %}" method="get" class="search-form">
+                <input type="text" name="q" value="{{ query|default:'' }}"
+                       placeholder="{% if is_rtl %}ابحث عن مواد غذائية، تنظيف، خضر، توابل...{% else %}Rechercher un article (alimentaire, nettoyage, épices...){% endif %}">
+                <button type="submit">🔍</button>
+            </form>
+
+            <!-- Cart & Mobile Menu -->
+            <div class="nav-right">
+                <a href="{% url 'cart' %}" class="cart-btn">
+                    🛍️ <span class="hide-mobile">{% if is_rtl %}السلة{% else %}Panier{% endif %}</span>
+                    <span id="cart-badge" class="cart-badge">{{ cart_count }}</span>
+                </a>
+                <button id="mobile-menu-toggle" class="mobile-toggle">☰</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Bar -->
+    <nav id="category-nav" class="category-bar">
+        <div class="container category-list">
+            <a href="{% url 'home' %}" class="cat-link">{% if is_rtl %}🏠 الرئيسية{% else %}🏠 Accueil{% endif %}</a>
+            <a href="{% url 'catalog' %}?filter=promo" class="cat-link promo-link">
+                🔥 {% if is_rtl %}العروض المتوفرة{% else %}Promotions{% endif %}
+            </a>
+            <a href="{% url 'catalog' %}?filter=new" class="cat-link new-link">
+                ✨ {% if is_rtl %}سلع جديدة{% else %}Nouveautés{% endif %}
+            </a>
+            {% for cat in nav_categories %}
+                <a href="{% url 'catalog' %}?category={{ cat.slug }}" class="cat-link">
+                    {{ cat.icon }} {% if is_rtl %}{{ cat.name_ar }}{% else %}{{ cat.name_fr }}{% endif %}
+                </a>
+            {% endfor %}
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,54 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dash_content %}
+<h1>📢 {% if is_rtl %}إدارة الإشهارات والعروض الرئيسية{% else %}Gestion des Publicités & Bannières{% endif %}</h1>
+
+<div class="dash-panel">
+    <h3>➕ {% if is_rtl %}إضافة إشهار جديد{% else %}Ajouter une Publicité{% endif %}</h3>
+    <form method="post" enctype="multipart/form-data" class="dash-form-grid">
+        {% csrf_token %}
+        <div><label>Titre (FR)</label>{{ form.title_fr }}</div>
+        <div><label>العنوان (AR)</label>{{ form.title_ar }}</div>
+        <div><label>Sous-titre (FR)</label>{{ form.subtitle_fr }}</div>
+        <div><label>العنوان الفرعي (AR)</label>{{ form.subtitle_ar }}</div>
+        <div><label>Type de badge</label>{{ form.badge_type }}</div>
+        <div><label>Catégorie liée (اختياري)</label>{{ form.link_category }}</div>
+        <div><label>Image (اختياري)</label>{{ form.image }}</div>
+        <div><label>Couleur de fond</label>{{ form.bg_color }}</div>
+        <div><label>Ordre</label>{{ form.order }}</div>
+        <div class="checkbox-row"><label>{{ form.is_active }} ✅ Active</label></div>
+        <div class="full-span">
+            <button type="submit" class="btn-primary">💾 {% if is_rtl %}نشر الإشهار{% else %}Publier{% endif %}</button>
+        </div>
+    </form>
+</div>
+
+<div class="dash-panel">
+    <table class="dash-table">
+        <thead>
+            <tr>
+                <th>Titre (FR / AR)</th>
+                <th>Type</th>
+                <th>Actif</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in banners %}
+            <tr>
+                <td><strong>{{ b.title_fr }}</strong><br><small>{{ b.title_ar }}</small></td>
+                <td>{{ b.get_badge_type_display }}</td>
+                <td>{% if b.is_active %}✅{% else %}❌{% endif %}</td>
+                <td class="actions-cell">
+                    <a href="{% url 'dashboard_banner_edit' b.id %}" class="btn-edit">✏️</a>
+                    <form method="post" action="{% url 'dashboard_banner_delete' b.id %}" onsubmit="return confirm('Supprimer cette publicité ?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delete">🗑️</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

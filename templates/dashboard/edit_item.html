@@ -1,0 +1,22 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dash_content %}
+<h1>✏️ {% if is_rtl %}{{ title_ar }}{% else %}{{ title_fr }}{% endif %}</h1>
+
+<div class="dash-panel">
+    <form method="post" enctype="multipart/form-data" class="dash-form-grid">
+        {% csrf_token %}
+        {% for field in form %}
+        <div>
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<small class="error-msg">{{ field.errors }}</small>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="full-span actions-cell">
+            <button type="submit" class="btn-primary">💾 {% if is_rtl %}حفظ التعديلات{% else %}Enregistrer{% endif %}</button>
+            <a href="{% url back_url %}" class="btn-secondary">{% if is_rtl %}إلغاء{% else %}Annuler{% endif %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

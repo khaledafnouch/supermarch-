@@ -1,0 +1,60 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dash_content %}
+<h1>📦 {% if is_rtl %}تتبع وإدارة الطلبات{% else %}Suivi & Gestion des Commandes{% endif %}</h1>
+
+<div class="dash-panel">
+    <div class="table-responsive">
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Client / الحريف</th>
+                    <th>Articles / السلع</th>
+                    <th>Total</th>
+                    <th>Statut / الحالة</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in orders %}
+                <tr>
+                    <td><strong>#{{ o.id }}</strong><br><small>{{ o.created_at|date:"d/m/Y H:i" }}</small></td>
+                    <td>
+                        <strong>{{ o.customer_name }}</strong><br>
+                        📞 {{ o.phone }}<br>
+                        📍 <small>{{ o.address }}</small>
+                    </td>
+                    <td>
+                        <ul class="order-items-list">
+                            {% for item in o.items.all %}
+                                <li>{{ item.quantity }}x {{ item.product_name }} ({{ item.subtotal }} DT)</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                    <td><strong>{{ o.total_amount }} DT</strong></td>
+                    <td>
+                        <form method="post" action="{% url 'dashboard_order_status' o.id %}">
+                            {% csrf_token %}
+                            <select name="status" onchange="this.form.submit()" class="status-select status-{{ o.status }}">
+                                {% for code, label in o.STATUS_CHOICES %}
+                                    <option value="{{ code }}" {% if o.status == code %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" action="{% url 'dashboard_order_delete' o.id %}" onsubmit="return confirm('Supprimer cette commande / حذف الطلب؟');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-delete">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">{% if is_rtl %}لا توجد طلبات مسجلة{% else %}Aucune commande enregistrée.{% endif %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+<div class="product-card">
+    <div class="product-badges">
+        {% if product.is_promo %}
+            <span class="badge badge-promo">-{{ product.discount_percent }}% {% if is_rtl %}تخفيض{% else %}PROMO{% endif %}</span>
+        {% endif %}
+        {% if product.is_new %}
+            <span class="badge badge-new">{% if is_rtl %}جديد{% else %}NOUVEAU{% endif %}</span>
+        {% endif %}
+    </div>
+
+    <div class="product-img-wrap">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name_fr }}">
+        {% else %}
+            <div class="placeholder-img">{{ product.category.icon }}</div>
+        {% endif %}
+    </div>
+
+    <div class="product-info">
+        <span class="product-cat">
+            {% if is_rtl %}{{ product.category.name_ar }}{% else %}{{ product.category.name_fr }}{% endif %}
+        </span>
+        <h3 class="product-title">
+            {% if is_rtl %}{{ product.name_ar }}{% else %}{{ product.name_fr }}{% endif %}
+        </h3>
+        <p class="product-desc">
+            {% if is_rtl %}{{ product.description_ar|truncatechars:60 }}{% else %}{{ product.description_fr|truncatechars:60 }}{% endif %}
+        </p>
+
+        <div class="product-price-row">
+            {% if product.is_promo and product.promo_price %}
+                <span class="price-current">{{ product.promo_price }} DT</span>
+                <span class="price-old">{{ product.price }} DT</span>
+            {% else %}
+                <span class="price-current">{{ product.price }} DT</span>
+            {% endif %}
+            <span class="price-unit">/ {{ product.get_unit_display }}</span>
+        </div>
+
+        <button class="add-cart-btn" onclick="addToCart({{ product.id }})">
+            🛒 {% if is_rtl %}أضف إلى السلة{% else %}Ajouter au panier{% endif %}
+        </button>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dash_content %}
+<h1>📊 {% if is_rtl %}لوحة المتابعة والإحصائيات{% else %}Tableau de Bord Général{% endif %}</h1>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <span>📦 {% if is_rtl %}إجمالي الطلبات{% else %}Total Commandes{% endif %}</span>
+        <strong>{{ total_orders }}</strong>
+        <small>{{ pending_orders }} {% if is_rtl %}قيد الانتظار{% else %}en attente{% endif %}</small>
+    </div>
+    <div class="kpi-card">
+        <span>💰 {% if is_rtl %}رقم المعاملات{% else %}Chiffre d'Affaires{% endif %}</span>
+        <strong>{{ revenue }} DT</strong>
+    </div>
+    <div class="kpi-card">
+        <span>👥 {% if is_rtl %}زوار اليوم{% else %}Visiteurs Aujourd'hui{% endif %}</span>
+        <strong>{{ today_visitors }}</strong>
+        <small>{% if is_rtl %}الإجمالي:{% else %}Total:{% endif %} {{ total_visitors }}</small>
+    </div>
+    <div class="kpi-card">
+        <span>🛒 {% if is_rtl %}عدد السلع{% else %}Articles en Boutique{% endif %}</span>
+        <strong>{{ total_products }}</strong>
+    </div>
+</div>
+
+<div class="dash-two-col">
+    <!-- Recent Orders -->
+    <div class="dash-panel">
+        <div class="panel-head">
+            <h3>{% if is_rtl %}آخر الطلبات{% else %}Dernières Commandes{% endif %}</h3>
+            <a href="{% url 'dashboard_orders' %}">{% if is_rtl %}الكل{% else %}Voir tout{% endif %}</a>
+        </div>
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>{% if is_rtl %}الحريف{% else %}Client{% endif %}</th>
+                    <th>{% if is_rtl %}المبلغ{% else %}Total{% endif %}</th>
+                    <th>{% if is_rtl %}الحالة{% else %}Statut{% endif %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in recent_orders %}
+                <tr>
+                    <td>#{{ o.id }}</td>
+                    <td>{{ o.customer_name }}<br><small>{{ o.phone }}</small></td>
+                    <td><strong>{{ o.total_amount }} DT</strong></td>
+                    <td><span class="status-badge status-{{ o.status }}">{{ o.get_status_display }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">{% if is_rtl %}لا توجد طلبات{% else %}Aucune commande{% endif %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Recent Visitors -->
+    <div class="dash-panel">
+        <div class="panel-head">
+            <h3>{% if is_rtl %}آخر الزوار{% else %}Visiteurs Récents{% endif %}</h3>
+            <a href="{% url 'dashboard_visitors' %}">{% if is_rtl %}التفاصيل{% else %}Détails{% endif %}</a>
+        </div>
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>IP</th>
+                    <th>{% if is_rtl %}الصفحة{% else %}Page{% endif %}</th>
+                    <th>{% if is_rtl %}الوقت{% else %}Heure{% endif %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in recent_visitors %}
+                <tr>
+                    <td>{{ v.ip_address|default:"-" }}</td>
+                    <td>{{ v.path }}</td>
+                    <td>{{ v.created_at|date:"H:i d/m" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">{% if is_rtl %}لا يوجد زوار بعد{% else %}Aucun visiteur{% endif %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

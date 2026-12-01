@@ -1,0 +1,40 @@
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <h3>🛒 {% if is_rtl %}متجر السوبر ماركت{% else %}SuperMarché{% endif %}</h3>
+            <p>
+                {% if is_rtl %}
+                وجهتكم الأولى للتسوق اليومي: مواد غذائية، خضر وغلال طازجة، مواد تنظيف، وتوابل بأفضل الأسعار.
+                {% else %}
+                Votre destination quotidienne pour vos courses : produits alimentaires, fruits & légumes frais, nettoyage et épices aux meilleurs prix.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h4>{% if is_rtl %}الأقسام{% else %}Rayons{% endif %}</h4>
+            <ul>
+                {% for cat in nav_categories %}
+                <li>
+                    <a href="{% url 'catalog' %}?category={{ cat.slug }}">
+                        {{ cat.icon }} {% if is_rtl %}{{ cat.name_ar }}{% else %}{{ cat.name_fr }}{% endif %}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>{% if is_rtl %}روابط سريعة{% else %}Liens Rapides{% endif %}</h4>
+            <ul>
+                <li><a href="{% url 'catalog' %}?filter=promo">{% if is_rtl %}العروض والتخفيضات{% else %}Nos Promotions{% endif %}</a></li>
+                <li><a href="{% url 'catalog' %}?filter=new">{% if is_rtl %}السلع الجديدة{% else %}Nouveaux Arrivages{% endif %}</a></li>
+                <li><a href="{% url 'cart' %}">{% if is_rtl %}سلة المشتريات{% else %}Mon Panier{% endif %}</a></li>
+                <li><a href="{% url 'dashboard_home' %}">{% if is_rtl %}دخول الإدارة{% else %}Espace Administrateur{% endif %}</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 SuperMarché - {% if is_rtl %}جميع الحقوق محفوظة{% else %}Tous droits réservés{% endif %}</p>
+    </div>
+</footer>
